@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Neon Practice Crypto Trading</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, #14285f, transparent 35%),
+    radial-gradient(circle at top right, #4b005f, transparent 35%),
+    #050711;
+  color: white;
+  padding: 15px;
+}
+
+h1 {
+  text-align: center;
+  color: #00f7ff;
+  text-shadow: 0 0 15px #00f7ff, 0 0 35px #00f7ff;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #bbb;
+  margin-bottom: 20px;
+}
+
+.wallet {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.box {
+  background: rgba(10, 18, 38, 0.9);
+  border: 1px solid #00f7ff55;
+  border-radius: 18px;
+  padding: 16px;
+  text-align: center;
+  box-shadow: 0 0 18px #00f7ff33;
+}
+
+.box h3 {
+  margin: 0;
+  color: #aaa;
+  font-size: 14px;
+}
+
+.box h2 {
+  margin: 8px 0 0;
+  font-size: 23px;
+}
+
+.controls {
+  max-width: 1100px;
+  margin: 15px auto;
+}
+
+.reset {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(90deg, #6c5ce7, #00f7ff);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 18px #00f7ff66;
+}
+
+.coins {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  gap: 16px;
+}
+
+.coin {
+  background: rgba(10, 18, 38, 0.92);
+  border: 1px solid #ffffff22;
+  border-radius: 22px;
+  padding: 18px;
+  box-shadow: 0 0 18px #ffffff22;
+}
+
+.coin:hover {
+  border-color: #00f7ff88;
+  box-shadow: 0 0 25px #00f7ff44;
+}
+
+.coin-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.coin h2 {
+  margin: 0;
+}
+
+.price {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.up {
+  color: #00ff88;
+  text-shadow: 0 0 10px #00ff88;
+}
+
+.down {
+  color: #ff4d6d;
+  text-shadow: 0 0 10px #ff4d6d;
+}
+
+.stats {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.stat {
+  background: rgba(17, 28, 48, 0.95);
+  padding: 11px;
+  border-radius: 14px;
+  font-size: 14px;
+}
+
+.stat span {
+  display: block;
+  color: #aaa;
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.trade-area {
+  margin-top: 14px;
+  display: flex;
+  gap: 10px;
+}
+
+input {
+  flex: 1;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid #00f7ff55;
+  outline: none;
+  background: #07101f;
+  color: white;
+  font-size: 16px;
+}
+
+input:focus {
+  box-shadow: 0 0 12px #00f7ff88;
+}
+
+button {
+  padding: 14px 18px;
+  border: none;
+  border-radius: 14px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.buy {
+  background: linear-gradient(135deg, #00b894, #00ff88);
+  box-shadow: 0 0 12px #00ff8866;
+}
+
+.sell {
+  background: linear-gradient(135deg, #d63031, #ff4d6d);
+  box-shadow: 0 0 12px #ff4d6d66;
+}
+
+.note {
+  max-width: 1100px;
+  margin: 18px auto;
+  text-align: center;
+  color: #aaa;
+  font-size: 13px;
+}
+
+@media (max-width: 800px) {
+  .wallet {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .trade-area {
+    flex-direction: column;
+  }
+
+  button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 450px) {
+  body {
+    padding: 10px;
+  }
+
+  h1 {
+    font-size: 25px;
+  }
+
+  .wallet {
+    grid-template-columns: 1fr;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .coin {
+    padding: 15px;
+  }
+
+  .price {
+    font-size: 21px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Neon Crypto Practice</h1>
+<div class="subtitle">Fake trading simulator — practice only</div>
+
+<div class="wallet">
+  <div class="box">
+    <h3>Cash</h3>
+    <h2 id="cash">$1000.00</h2>
+  </div>
+
+  <div class="box">
+    <h3>Portfolio</h3>
+    <h2 id="portfolio">$0.00</h2>
+  </div>
+
+  <div class="box">
+    <h3>Total Balance</h3>
+    <h2 id="total">$1000.00</h2>
+  </div>
+
+  <div class="box">
+    <h3>Overall Profit</h3>
+    <h2 id="overall">$0.00</h2>
+  </div>
+</div>
+
+<div class="controls">
+  <button class="reset" onclick="resetGame()">Reset Account</button>
+</div>
+
+<div class="coins" id="coins"></div>
+
+<div class="note">
+  Prices are fake and move quickly for practice.
+</div>
+
+<script>
+let startingMoney = 1000;
+let cash = 1000;
+
+let coins = [
+  { name: "Bitcoin", symbol: "BTC", price: 65000, owned: 0, invested: 0 },
+  { name: "Ethereum", symbol: "ETH", price: 3500, owned: 0, invested: 0 },
+  { name: "Solana", symbol: "SOL", price: 150, owned: 0, invested: 0 },
+  { name: "Dogecoin", symbol: "DOGE", price: 0.15, owned: 0, invested: 0 },
+  { name: "Cardano", symbol: "ADA", price: 0.45, owned: 0, invested: 0 }
+];
+
+function money(value) {
+  return "$" + value.toFixed(2);
+}
+
+function createCards() {
+  const coinsDiv = document.getElementById("coins");
+  coinsDiv.innerHTML = "";
+
+  coins.forEach((coin, i) => {
+    coinsDiv.innerHTML += `
+      <div class="coin">
+        <div class="coin-top">
+          <h2>${coin.name} (${coin.symbol})</h2>
+          <div class="price" id="price-${i}">${money(coin.price)}</div>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <span>You Own</span>
+            <b id="owned-${i}">0.000000 ${coin.symbol}</b>
+          </div>
+
+          <div class="stat">
+            <span>Invested</span>
+            <b id="invested-${i}">$0.00</b>
+          </div>
+
+          <div class="stat">
+            <span>Current Value</span>
+            <b id="value-${i}">$0.00</b>
+          </div>
+
+          <div class="stat">
+            <span>Profit / Loss</span>
+            <b id="profit-${i}">$0.00</b>
+          </div>
+
+          <div class="stat">
+            <span>Average Buy</span>
+            <b id="avg-${i}">$0.00</b>
+          </div>
+
+          <div class="stat">
+            <span>Price Move</span>
+            <b id="move-${i}">Waiting...</b>
+          </div>
+        </div>
+
+        <div class="trade-area">
+          <input id="amount-${i}" type="number" placeholder="Enter amount in dollars">
+          <button class="buy" onclick="buyCoin(${i})">Buy</button>
+          <button class="sell" onclick="sellCoin(${i})">Sell</button>
+        </div>
+      </div>
+    `;
+  });
+
+  updateAll();
+}
+
+function buyCoin(i) {
+  const input = document.getElementById("amount-" + i);
+  const amount = Number(input.value);
+
+  if (amount <= 0) {
+    alert("Enter a valid amount.");
+    return;
+  }
+
+  if (amount > cash) {
+    alert("Not enough cash.");
+    return;
+  }
+
+  coins[i].owned += amount / coins[i].price;
+  coins[i].invested += amount;
+  cash -= amount;
+
+  input.value = "";
+  updateAll();
+}
+
+function sellCoin(i) {
+  const input = document.getElementById("amount-" + i);
+  const amount = Number(input.value);
+  const currentValue = coins[i].owned * coins[i].price;
+
+  if (amount <= 0) {
+    alert("Enter a valid amount.");
+    return;
+  }
+
+  if (amount > currentValue) {
+    alert("You do not own enough to sell.");
+    return;
+  }
+
+  const percentSold = amount / currentValue;
+
+  coins[i].owned -= coins[i].owned * percentSold;
+  coins[i].invested -= coins[i].invested * percentSold;
+  cash += amount;
+
+  if (coins[i].owned < 0.000001) {
+    coins[i].owned = 0;
+    coins[i].invested = 0;
+  }
+
+  input.value = "";
+  updateAll();
+}
+
+function updateAll() {
+  let portfolio = 0;
+
+  coins.forEach((coin, i) => {
+    const currentValue = coin.owned * coin.price;
+    const profit = currentValue - coin.invested;
+    const profitPercent = coin.invested > 0 ? (profit / coin.invested) * 100 : 0;
+    const avgBuy = coin.owned > 0 ? coin.invested / coin.owned : 0;
+
+    portfolio += currentValue;
+
+    document.getElementById("owned-" + i).innerText =
+      coin.owned.toFixed(6) + " " + coin.symbol;
+
+    document.getElementById("invested-" + i).innerText =
+      money(coin.invested);
+
+    document.getElementById("value-" + i).innerText =
+      money(currentValue);
+
+    const profitEl = document.getElementById("profit-" + i);
+    profitEl.innerText =
+      (profit >= 0 ? "+" : "") + money(profit) +
+      " (" + profitPercent.toFixed(2) + "%)";
+    profitEl.className = profit >= 0 ? "up" : "down";
+
+    document.getElementById("avg-" + i).innerText =
+      coin.owned > 0 ? money(avgBuy) : "$0.00";
+  });
+
+  const total = cash + portfolio;
+  const overall = total - startingMoney;
+  const overallPercent = (overall / startingMoney) * 100;
+
+  document.getElementById("cash").innerText = money(cash);
+  document.getElementById("portfolio").innerText = money(portfolio);
+  document.getElementById("total").innerText = money(total);
+
+  const overallEl = document.getElementById("overall");
+  overallEl.innerText =
+    (overall >= 0 ? "+" : "") + money(overall) +
+    " (" + overallPercent.toFixed(2) + "%)";
+  overallEl.className = overall >= 0 ? "up" : "down";
+}
+
+function updatePrices() {
+  coins.forEach((coin, i) => {
+    const oldPrice = coin.price;
+
+    const move = (Math.random() - 0.5) * 0.10;
+    coin.price = coin.price + coin.price * move;
+
+    if (coin.price < 0.01) {
+      coin.price = 0.01;
+    }
+
+    const priceChangePercent = ((coin.price - oldPrice) / oldPrice) * 100;
+
+    const priceEl = document.getElementById("price-" + i);
+    priceEl.innerText = money(coin.price);
+    priceEl.className = "price " + (priceChangePercent >= 0 ? "up" : "down");
+
+    const moveEl = document.getElementById("move-" + i);
+    moveEl.innerText =
+      priceChangePercent >= 0
+        ? "▲ +" + priceChangePercent.toFixed(2) + "%"
+        : "▼ " + priceChangePercent.toFixed(2) + "%";
+    moveEl.className = priceChangePercent >= 0 ? "up" : "down";
+  });
+
+  updateAll();
+}
+
+function resetGame() {
+  cash = 1000;
+
+  coins.forEach(coin => {
+    coin.owned = 0;
+    coin.invested = 0;
+  });
+
+  updateAll();
+}
+
+createCards();
+setInterval(updatePrices, 800);
+</script>
+
+</body>
+</html>
